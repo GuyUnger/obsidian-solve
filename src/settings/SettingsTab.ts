@@ -398,6 +398,37 @@ export class SettingTab extends PluginSettingTab {
 					await this.plugin.saveSettings();
 				});
 			});
+
+		new Setting(this.containerEl)
+			.setName("Enable debounce")
+			.setDesc(
+				"If enabled, Solve will wait a short moment after you stop typing before updating results. This can help keep things smooth when editing quickly."
+			)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.interface.debounceEnabled)
+					.onChange(async (value) => {
+						this.plugin.settings.interface.debounceEnabled = value;
+						await this.plugin.saveSettings();
+					})
+			);
+
+		new Setting(this.containerEl)
+			.setName("Debounce delay (ms)")
+			.setDesc(
+				"Choose how long Solve should wait after you stop typing before updating results. A higher number means a longer wait."
+			)
+			.addSlider((slider) => {
+				const value = this.plugin.settings.interface.debounceDelay;
+				slider.setLimits(0, 2000, 10);
+				slider.setValue(value);
+				slider.showTooltip();
+				slider.onChange(async (value) => {
+					this.plugin.settings.interface.debounceDelay = value;
+					slider.showTooltip();
+					await this.plugin.saveSettings();
+				});
+			});
 	}
 
 	displayArithmeticProviderSettings() {

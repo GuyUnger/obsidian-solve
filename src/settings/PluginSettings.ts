@@ -13,6 +13,8 @@ export const DEFAULT_SETTINGS: IPluginSettings = {
 		animateResults: true,
 		animationClass: "animate__pulse",
 		animationDuration: "200ms",
+		debounceEnabled: false,
+		debounceDelay: 500,
 	},
 
 	inlineSolve: {

@@ -37,7 +37,8 @@ const DEBUG_MODE_ENABLED = false;
 export class MarkdownEditorViewPlugin implements PluginValue {
 	public decorations: DecorationSet;
 	private userSettings: UserSettings;
-
+	private debounceTimeout?: number;
+	
 	private ignoreNodeForMaskString = [
 		"Document",
 		"quote",
@@ -108,6 +109,19 @@ export class MarkdownEditorViewPlugin implements PluginValue {
 	}
 
 	update(update: ViewUpdate) {
+		if (this.userSettings.interface.debounceEnabled) {
+			if (this.debounceTimeout) {
+				clearTimeout(this.debounceTimeout);
+			}
+			this.debounceTimeout = window.setTimeout(() => {
+				this.processUpdate(update);
+			}, this.userSettings.interface.debounceDelay);
+		} else {
+			this.processUpdate(update);
+		}
+	}
+
+	private processUpdate(update: ViewUpdate) {
 		if (update.docChanged || update.viewportChanged) {
 			pluginEventBus.emit(
 				EPluginEvent.StatusBarUpdate,
@@ -119,9 +133,8 @@ export class MarkdownEditorViewPlugin implements PluginValue {
 
 			// console.time("[Solve] MarkdownEditorViewPlugin.buildDecorations");
 			this.decorations = this.buildDecorations(update.view);
-			// console.timeEnd(
-			// 	"[Solve] MarkdownEditorViewPlugin.buildDecorations"
-			// );
+			// console.timeEnd("[Solve] MarkdownEditorViewPlugin.buildDecorations")	;
+			// console.timeEnd("[Solve] MarkdownEditorViewPlugin.buildDecorations");
 
 			pluginEventBus.emit(
 				EPluginEvent.StatusBarUpdate,

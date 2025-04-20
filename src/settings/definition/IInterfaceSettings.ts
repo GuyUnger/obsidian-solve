@@ -5,4 +5,7 @@ export interface IInterfaceSettings {
 	animateResults: boolean;
 	animationClass: string;
 	animationDuration: string;
+
+	debounceEnabled: boolean;
+	debounceDelay: number;
 }

@@ -53,4 +53,24 @@ export class InterfaceSettings {
 	set animationDuration(value: string) {
 		this.parent.settings.interface.animationDuration = value;
 	}
+
+	get debounceEnabled(): boolean {
+		return (
+			this.parent.settings.interface.debounceEnabled ??
+			DEFAULT_SETTINGS.interface.debounceEnabled
+		);
+	}
+	set debounceEnabled(value: boolean) {
+		this.parent.settings.interface.debounceEnabled = value;
+	}
+
+	get debounceDelay(): number {
+		return (
+			this.parent.settings.interface.debounceDelay ??
+			DEFAULT_SETTINGS.interface.debounceDelay
+		);
+	}
+	set debounceDelay(value: number) {
+		this.parent.settings.interface.debounceDelay = value;
+	}
 }
