@@ -6,6 +6,7 @@ import { SharedExplicitModeRemovalStage } from "@/pipelines/stages/expression/Ex
 import { SharedExtractInlineSolveStage } from "@/pipelines/stages/expression/ExtractInlineSolveState";
 import { SharedMarkdownRemovalStage } from "@/pipelines/stages/expression/MarkdownRemovalStage";
 import { SharedMathJaxRemovalStage } from "@/pipelines/stages/expression/MathJaxRemovalStage";
+import { SharedParenthesesBalancingStage } from "@/pipelines/stages/expression/ParenthesesBalancingStage";
 import { PreviousResultSubstitutionStage } from "@/pipelines/stages/expression/PreviousResultSubstitutionStage";
 import { SharedVariableAssignRemovalStage } from "@/pipelines/stages/expression/VariableAssignRemovalStage";
 import { VariableProcessingStage } from "@/pipelines/stages/expression/VariableProcessingStage";
@@ -91,6 +92,7 @@ export class MarkdownEditorViewPlugin implements PluginValue {
 			IExpressionProcessorState,
 			string
 		>()	
+			.addStage(SharedParenthesesBalancingStage)
 			.addStage(this.previousResultSubstitutionStage)
 			.addStage(this.variableProcessingStage)
 			.addStage(SharedExplicitModeRemovalStage)
